@@ -1,34 +1,37 @@
 # LocalBiz AI Assistant
 
-AI-powered FAQ chatbot for local businesses with memory, branding, and live response feel.
+AI-powered FAQ chatbot demo for local businesses with profile-aware answers, branded themes, session memory, and a portfolio-ready React/FastAPI experience.
 
-LocalBiz AI Assistant is a Phase 1 full-stack AI engineering project built as a portfolio-ready mini-SaaS demo. A business owner can select a local business profile, tune tone/language/theme settings, and launch a branded FAQ chatbot that answers customer questions from structured business context.
+LocalBiz AI Assistant is a Phase 1 full-stack AI engineering project. It shows how a small business can configure a profile, choose a brand style, add temporary business notes, and answer common customer questions about services, timings, pricing, booking, contact details, website, email, and current offers.
 
-## Current Demo Preview
+## Current Project Status
 
-![Mobile hero with hamburger menu](docs/screenshots/01-mobile-hero-menu.png)
+The MVP is demo-ready for local portfolio presentation.
 
-![Messenger-style chat service response](docs/screenshots/02-chat-services-mobile.png)
+- FastAPI backend is implemented with typed Pydantic v2 schemas.
+- React/Vite frontend is implemented with a polished landing/demo flow.
+- Five demo business profiles are available from the backend and mirrored as frontend offline fallbacks.
+- Chat supports deterministic profile-grounded answers, optional local Ollama polishing, optional OpenAI/LangChain path, and browser fallback mode.
+- Session memory, reset, suggested follow-ups, CTA metadata, confidence, intent, and answer source labels are implemented.
+- Portfolio support files are included: walkthrough docs, screenshot checklist, a presentation deck, and a Remotion animated video project.
+- PDF upload is intentionally a placeholder endpoint for a future iteration.
 
 ## What It Demonstrates
 
-- FastAPI backend with clean service boundaries
-- Pydantic v2 request/response schemas
-- Local Ollama LLM path using `gemma3:270m`
-- LangChain prompt orchestration path with optional OpenAI model support
+- Clean FastAPI app structure with API, service, model, data, and config layers
+- Pydantic v2 request and response validation
+- Local Ollama path using `gemma3:270m` by default
+- Optional LangChain/OpenAI response path
+- Deterministic FAQ engine for reliable demos and smoke tests
+- Guardrails that keep answers grounded in business profile facts
+- Out-of-scope handling for unrelated questions
 - Session-based conversation memory
-- Structured chat responses with answer, follow-ups, CTA, confidence, and source type
-- Intent-aware mock FAQ engine as a reliable fallback
-- Email, website, pricing, service-detail, booking-process, and business-notes handling
-- Tone-aware mock responses for professional, friendly, and concise modes
-- React/Vite frontend with business profile selection and branded themes
-- Premium SaaS-style landing/demo UI with responsive hamburger navigation
-- Professional initial loading screen aligned with the chatbot product experience
-- Fixed-height messenger-style chat panel with internal auto-scroll
-- Text business note input for temporary business knowledge
-- Pseudo-streaming response animation
-- Conversation export
-- Future-ready PDF knowledge upload placeholder
+- Structured chat responses with `answer`, `suggested_followups`, `cta`, `confidence`, `source_type`, `intent`, and `memory_turns`
+- React/Vite UI with business selection, theme switching, tone/language controls, custom business notes, reset, and conversation export
+- Offline frontend fallback when the backend is unavailable
+- Responsive navigation, loading screen, demo chat panel, portfolio showcase section, feature section, setup flow, theme playground, FAQ, and final CTA
+- Remotion product video source with screenshot/audio assets
+- PowerPoint presentation deck for project delivery
 
 ## Demo Businesses
 
@@ -38,7 +41,7 @@ LocalBiz AI Assistant is a Phase 1 full-stack AI engineering project built as a 
 - FitCore Gym
 - SmartFix Electronics Store
 
-Each profile includes services, hours, location, contact details, pricing notes, policies, tone, language, theme preset, and CTA.
+Each profile includes services, service details, hours, location, contact data, website, email, pricing notes, booking policy, booking steps, FAQs, tone, language, theme preset, and CTA.
 
 ## Project Structure
 
@@ -49,41 +52,49 @@ backend/
     core/             settings and environment config
     data/             demo business profiles
     models/           Pydantic v2 schemas
-    services/         profile, memory, and chat orchestration
+    services/         profile lookup, memory, and chat orchestration
+  scripts/            backend smoke checks
 frontend/
   src/
-    api/              API client
+    api/              browser API client
     components/       React UI components
-    data/             themes and fallback profiles
-docs/
-  demo-walkthrough.md
-  screenshot-checklist.md
+    data/             theme presets and offline fallback profiles
+animated_video/       Remotion product video project
+docs/                 demo walkthrough and screenshot checklist
+Presentation/         portfolio presentation deck
+how_to_run.txt        short local run commands
 ```
 
-## Backend Setup
+## Quick Start
+
+Run the backend in one terminal:
 
 ```powershell
 cd backend
 python -m venv .venv
 .\.venv\Scripts\activate
 pip install -r requirements.txt
-copy .env.example .env
-uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-API docs will be available at:
-
-```text
-http://127.0.0.1:8000/docs
-```
-
-## Frontend Setup
+Run the frontend in another terminal:
 
 ```powershell
 cd frontend
 npm install
-copy .env.example .env
 npm run dev
+```
+
+Open the app:
+
+```text
+http://127.0.0.1:5173
+```
+
+FastAPI docs are available at:
+
+```text
+http://127.0.0.1:8000/docs
 ```
 
 If PowerShell blocks `npm.ps1`, use:
@@ -93,19 +104,43 @@ npm.cmd install
 npm.cmd run dev
 ```
 
-Open:
-
-```text
-http://127.0.0.1:5173
-```
-
-If another local app is already using port `5173`, run:
+If port `5173` is already in use, run:
 
 ```powershell
 npm.cmd run dev -- --port 5174
 ```
 
-## API Contract
+## Environment Configuration
+
+The backend works with defaults, so no `.env` file is required for the local MVP. You can optionally create `backend/.env` to override settings:
+
+```text
+APP_NAME=LocalBiz AI Assistant
+APP_VERSION=0.1.0
+API_PREFIX=/api
+FRONTEND_ORIGIN=http://localhost:5173
+EXTRA_CORS_ORIGINS=http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174
+LLM_PROVIDER=ollama
+LLM_MODEL=gemma3:270m
+OLLAMA_BASE_URL=http://127.0.0.1:11434
+LLM_TIMEOUT_SECONDS=30
+MEMORY_MAX_MESSAGES=12
+```
+
+The frontend defaults to the backend at `http://127.0.0.1:8000`. To override it, create `frontend/.env`:
+
+```text
+VITE_API_BASE_URL=http://127.0.0.1:8000
+```
+
+## API Endpoints
+
+- `GET /api/health`
+- `GET /api/businesses`
+- `GET /api/businesses/{business_id}`
+- `POST /api/chat`
+- `POST /api/sessions/{session_id}/reset`
+- `POST /api/knowledge/pdf-placeholder`
 
 Example chat request:
 
@@ -116,8 +151,8 @@ Example chat request:
   "session_id": "demo_session_001",
   "tone": "professional",
   "language": "English",
-  "custom_business_info": "Today only: free consultation for first-time patients.",
   "business_notes": "Today only: free consultation for first-time patients.",
+  "custom_business_info": "Today only: free consultation for first-time patients.",
   "use_mock": false
 }
 ```
@@ -128,48 +163,30 @@ Example chat response:
 {
   "session_id": "demo_session_001",
   "business_id": "royal_dental_clinic",
-  "answer": "Yes. You can use this option: Book Appointment - Call or WhatsApp +92-300-0000000.",
+  "answer": "Appointments are recommended before visiting, but walk-in patients are accepted when slots are available. You can book through: Call +92-300-0000000.",
   "suggested_followups": [
-    "What dental services are available?",
-    "Where is the clinic located?",
-    "How much does a consultation cost?"
+    "What is the booking process?",
+    "Where are you located?",
+    "What are your opening hours?"
   ],
   "cta": {
     "label": "Book Appointment",
     "type": "booking",
-    "value": "Call or WhatsApp +92-300-0000000"
+    "value": "Call +92-300-0000000"
   },
   "confidence": "high",
-  "source_type": "llm",
-  "intent": "SERVICES",
-  "memory_turns": 1,
+  "source_type": "business_profile",
+  "intent": "BOOKING",
+  "memory_turns": 0,
   "used_langchain": false
 }
 ```
 
-## Smoke Test
+## AI Modes
 
-Run the backend FAQ acceptance checks:
+### Default Ollama Mode
 
-```powershell
-cd backend
-.\.venv\Scripts\python.exe scripts\smoke_chat.py
-```
-
-The smoke script covers greeting, help, services, service-specific pricing, booking process, website, email, pricing wording such as `pricings`, contact, location, unknown fallback, and FitCore Gym business switching.
-
-Run the Ollama guardrail checks:
-
-```powershell
-cd backend
-.\.venv\Scripts\python.exe scripts\smoke_ollama_guardrails.py
-```
-
-This verifies that local LLM responses preserve business-profile facts and that unrelated questions such as Bitcoin prices or code-writing requests are handled as out-of-scope business FAQ questions.
-
-## Local Ollama Mode
-
-The app is configured to use a local Ollama model by default:
+The app is configured for local Ollama by default:
 
 ```text
 LLM_PROVIDER=ollama
@@ -177,17 +194,17 @@ LLM_MODEL=gemma3:270m
 OLLAMA_BASE_URL=http://127.0.0.1:11434
 ```
 
-The frontend currently sends `"use_mock": false`, so chat requests try the local Ollama path first. The backend still builds a deterministic business-profile answer first, then lets Ollama lightly polish in-scope answers. If Ollama is unavailable, returns invalid JSON, changes the detected intent, drops required facts, invents prices/contact details, or receives an out-of-scope question, the backend falls back to the deterministic business-profile rules so the demo stays reliable.
+The frontend sends `"use_mock": false`, so the backend first builds a deterministic profile-grounded answer, then asks Ollama to lightly polish in-scope answers. If Ollama is unavailable, returns invalid JSON, changes the intent, drops required facts, invents contact/pricing details, or receives an out-of-scope question, the backend falls back to deterministic business-profile rules.
 
-You can confirm Ollama is available with:
+Check Ollama availability with:
 
 ```powershell
 Invoke-WebRequest -UseBasicParsing -Uri "http://127.0.0.1:11434/api/tags"
 ```
 
-## Mock Mode
+### Mock Mode
 
-Mock mode is still available for deterministic testing and smoke checks. Send chat requests with:
+Mock mode is available for deterministic testing:
 
 ```json
 {
@@ -195,37 +212,82 @@ Mock mode is still available for deterministic testing and smoke checks. Send ch
 }
 ```
 
-## Optional OpenAI/LangChain Mode
+### Optional OpenAI/LangChain Mode
 
-To use the LangChain/OpenAI branch:
+To use the OpenAI branch:
 
 1. Add `OPENAI_API_KEY` to `backend/.env`.
 2. Set `LLM_PROVIDER=openai`.
 3. Set `LLM_MODEL` to the OpenAI model you want to use.
 4. Send chat requests with `"use_mock": false`.
 
-## Portfolio Demo Flow
+## Smoke Tests
+
+Run the deterministic backend FAQ checks:
+
+```powershell
+cd backend
+.\.venv\Scripts\python.exe scripts\smoke_chat.py
+```
+
+Run the Ollama/guardrail checks:
+
+```powershell
+cd backend
+.\.venv\Scripts\python.exe scripts\smoke_ollama_guardrails.py
+```
+
+The smoke checks cover health, greetings, help, services, service-specific pricing, booking process, website, email, contact, location, unknown fallback, business switching, local LLM grounding, and out-of-scope protection.
+
+## Frontend Demo Flow
 
 1. Start the backend and frontend.
-2. Show the professional loading screen and premium SaaS hero.
-3. On mobile width, open the hamburger menu to show responsive navigation.
-4. Select Royal Dental Clinic.
-5. Ask: `What services do you offer?`
-6. Ask a follow-up: `Do I need an appointment for that?`
-7. Switch to Urban Bite Restaurant and ask: `Do you offer delivery?`
-8. Change the theme and tone.
-9. Export the conversation.
-10. Show the FastAPI docs and structured response schema.
+2. Show the loading screen and hero section.
+3. Select a business profile from the industry tabs.
+4. Ask `What services do you offer?`
+5. Ask `Do I need an appointment for that?` to show session memory behavior.
+6. Switch to `Urban Bite Restaurant` and ask `Do you offer delivery?`
+7. Change the theme, tone, and language controls.
+8. Add a temporary business note such as `Today only: free consultation for first-time customers.`
+9. Export the conversation JSON.
+10. Open FastAPI docs and show the structured `/api/chat` schema.
+
+## Portfolio Assets
+
+- Walkthrough script: `docs/demo-walkthrough.md`
+- Screenshot checklist: `docs/screenshot-checklist.md`
+- Presentation deck: `Presentation/localbiz_ai_assistant_viewer_facing_presentation.pptx`
+- Animated video source: `animated_video/`
+
+The README no longer embeds screenshot images because the `docs/screenshots/` assets are not currently committed in this project folder. Use the checklist in `docs/screenshot-checklist.md` when capturing new screenshots.
+
+## Animated Video
+
+The Remotion project lives in `animated_video/`.
+
+```powershell
+cd animated_video
+npm install
+npm run dev
+```
+
+Render commands:
+
+```powershell
+npm run render
+npm run render:square
+```
 
 ## Roadmap
 
-- PDF/text knowledge upload
+- Real PDF/text knowledge upload instead of the placeholder endpoint
 - Admin profile editor
 - Persisted session storage
-- Live streaming endpoint
+- True streaming response endpoint
 - Hosted demo deployment
-- Expanded Loom walkthrough and deployment screenshots
+- Fresh committed screenshot set under `docs/screenshots/`
+- Expanded walkthrough video export from the Remotion project
 
 ## Phase 1 Boundaries
 
-This project intentionally avoids LangGraph, multi-agent workflows, enterprise RAG, authentication, payments, Kubernetes, Kafka, and other infrastructure that would distract from the portfolio MVP.
+This project intentionally avoids authentication, payments, production databases, enterprise RAG, LangGraph, multi-agent workflows, Kubernetes, Kafka, and other infrastructure that would distract from the Phase 1 MVP. The current goal is a reliable, inspectable, portfolio-ready local business chatbot demo.
