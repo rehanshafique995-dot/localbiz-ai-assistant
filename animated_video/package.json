@@ -1,0 +1,22 @@
+{
+  "name": "localbiz-animated-product-video",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Remotion animated product video for LocalBiz AI Assistant.",
+  "scripts": {
+    "dev": "remotion studio src/Root.tsx",
+    "render": "remotion render src/Root.tsx LocalBizProductAd out/localbiz-product-ad-4x5.mp4",
+    "render:square": "remotion render src/Root.tsx LocalBizProductAdSquare out/localbiz-product-ad-square.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.276",
+    "remotion": "^4.0.276",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "typescript": "^5.6.3"
+  }
+}

@@ -1,0 +1,361 @@
+from __future__ import annotations
+
+from app.models.schemas import BusinessProfile, CallToAction, ContactInfo, FAQItem, ServiceDetail
+
+
+DEMO_BUSINESS_PROFILES: list[BusinessProfile] = [
+    BusinessProfile(
+        business_id="royal_dental_clinic",
+        business_name="Royal Dental Clinic",
+        business_type="Dental Clinic",
+        short_description="A family-friendly dental clinic offering preventive, cosmetic, and emergency dental care.",
+        services=[
+            "Dental consultation",
+            "Teeth cleaning",
+            "Tooth filling",
+            "Root canal treatment",
+            "Teeth whitening",
+            "Braces consultation",
+            "Emergency dental care",
+        ],
+        opening_hours="Monday to Saturday, 9:00 AM to 6:00 PM. Closed on Sunday.",
+        location="Main Commercial Area, Sialkot",
+        contact=ContactInfo(
+            phone="+92-300-0000000",
+            whatsapp="+92-300-0000000",
+            email="hello@royaldental.example.com",
+            website="https://royaldental.example.com",
+        ),
+        pricing_notes="Consultation fees and treatment prices vary depending on the dental service. A consultation can confirm the exact treatment plan and fee.",
+        booking_policy="Appointments are recommended before visiting, but walk-in patients are accepted when slots are available.",
+        booking_process=[
+            "Call or WhatsApp +92-300-0000000.",
+            "Share your name and preferred appointment time.",
+            "Mention the dental service you need.",
+            "Visit during your confirmed slot.",
+        ],
+        business_notes=None,
+        policies=[
+            "Appointments are recommended for all treatments.",
+            "Walk-ins are accepted for urgent dental pain when slots are available.",
+            "Please arrive 10 minutes early for your first visit.",
+        ],
+        faqs=[
+            FAQItem(
+                question="Do I need an appointment?",
+                answer="Appointments are recommended before visiting Royal Dental Clinic, especially for treatments and consultations.",
+                tags=["booking", "visit"],
+            ),
+            FAQItem(
+                question="Do you handle dental emergencies?",
+                answer="Yes, Royal Dental Clinic accepts urgent dental pain and emergency dental care cases when slots are available.",
+                tags=["services", "emergency"],
+            ),
+        ],
+        service_details={
+            "teeth cleaning": ServiceDetail(
+                description="Teeth cleaning helps remove plaque, tartar, and surface stains for healthier teeth and gums.",
+                price_note="The demo profile does not list a fixed teeth cleaning price, so the clinic should confirm the exact fee after consultation.",
+                duration="Usually 30 to 45 minutes, depending on the case.",
+            ),
+            "root canal treatment": ServiceDetail(
+                description="Root canal treatment is available for infected or painful teeth after a dental assessment.",
+                price_note="The final fee depends on the tooth condition and treatment complexity.",
+            ),
+            "braces consultation": ServiceDetail(
+                description="Braces consultation is available for patients who want alignment or orthodontic guidance.",
+                price_note="Package pricing is confirmed after the orthodontic consultation.",
+            ),
+        },
+        tone="professional",
+        preferred_language="English",
+        theme_preset="clinic",
+        call_to_action=CallToAction(
+            label="Book Appointment",
+            type="booking",
+            value="Call +92-300-0000000",
+        ),
+    ),
+    BusinessProfile(
+        business_id="urban_bite_restaurant",
+        business_name="Urban Bite Restaurant",
+        business_type="Restaurant",
+        short_description="A modern casual restaurant serving burgers, wraps, rice bowls, desserts, and fresh drinks.",
+        services=[
+            "Dine-in",
+            "Takeaway",
+            "Home delivery",
+            "Burger meals",
+            "Wraps and rice bowls",
+            "Party platters",
+            "Corporate lunch boxes",
+            "Desserts and fresh drinks",
+        ],
+        opening_hours="Every day, 12:00 PM to 12:00 AM.",
+        location="MM Alam Road, Lahore",
+        contact=ContactInfo(
+            phone="+92-311-1111111",
+            whatsapp="+92-311-1111111",
+            email="orders@urbanbite.example.com",
+            website="https://urbanbite.example.com",
+        ),
+        pricing_notes="Main meals usually range from PKR 900 to PKR 2,200. Weekly deals and party platter prices may change.",
+        booking_policy="Table reservations are recommended on weekends. Delivery and takeaway orders can be placed by phone or WhatsApp.",
+        booking_process=[
+            "Call or WhatsApp +92-311-1111111.",
+            "Choose dine-in reservation, takeaway, or delivery.",
+            "Share your order details, location, or preferred table time.",
+            "Confirm the order or reservation with the restaurant team.",
+        ],
+        business_notes=None,
+        policies=[
+            "Delivery is available within selected nearby areas.",
+            "Table reservations are recommended on weekends.",
+            "Party platter orders should be placed at least 24 hours in advance.",
+        ],
+        faqs=[
+            FAQItem(
+                question="Do you offer delivery?",
+                answer="Yes, Urban Bite Restaurant offers delivery in selected nearby areas and accepts orders by phone or WhatsApp.",
+                tags=["delivery", "booking"],
+            ),
+            FAQItem(
+                question="Can I reserve a table?",
+                answer="Yes, table reservations are recommended on weekends. Call or WhatsApp the restaurant to reserve a table.",
+                tags=["booking", "reservation"],
+            ),
+        ],
+        service_details={
+            "burger meals": ServiceDetail(
+                description="Burger meals include a burger with side options and drinks depending on the selected deal.",
+                price_note="Burger meal prices vary by deal and usually fall within the main meal price range.",
+            ),
+            "party platters": ServiceDetail(
+                description="Party platters are available for group orders and events.",
+                price_note="Party platter pricing depends on quantity and selection and should be confirmed at least 24 hours in advance.",
+            ),
+        },
+        tone="friendly",
+        preferred_language="English",
+        theme_preset="restaurant",
+        call_to_action=CallToAction(
+            label="Order Now",
+            type="order",
+            value="WhatsApp +92-311-1111111",
+        ),
+    ),
+    BusinessProfile(
+        business_id="glowup_salon",
+        business_name="GlowUp Salon",
+        business_type="Salon",
+        short_description="A premium beauty salon offering hair, makeup, skincare, and bridal services.",
+        services=[
+            "Haircut and styling",
+            "Hair color",
+            "Facials",
+            "Manicure and pedicure",
+            "Party makeup",
+            "Bridal makeup",
+            "Bridal beauty packages",
+        ],
+        opening_hours="Tuesday to Sunday, 11:00 AM to 8:00 PM. Closed on Monday.",
+        location="DHA Phase 5, Lahore",
+        contact=ContactInfo(
+            phone="+92-322-2222222",
+            whatsapp="+92-322-2222222",
+            email="care@glowup.example.com",
+            website="https://glowup.example.com",
+        ),
+        pricing_notes="Basic services start from PKR 1,500. Bridal, makeup, and premium hair packages are quoted after consultation.",
+        booking_policy="Appointments are required for makeup, hair color, and bridal services. Bridal bookings may require an advance deposit.",
+        booking_process=[
+            "WhatsApp +92-322-2222222.",
+            "Share the service you want and your preferred date.",
+            "Send reference photos for makeup, hair color, or bridal looks.",
+            "Confirm your slot and deposit if required.",
+        ],
+        business_notes=None,
+        policies=[
+            "Appointments are required for makeup, hair color, and bridal services.",
+            "A deposit may be required for bridal bookings.",
+            "Please share reference photos before major styling changes.",
+        ],
+        faqs=[
+            FAQItem(
+                question="Do you offer bridal packages?",
+                answer="Yes, GlowUp Salon offers bridal makeup and beauty packages. A consultation is recommended before finalizing the package.",
+                tags=["services", "pricing", "booking"],
+            ),
+            FAQItem(
+                question="Can I walk in?",
+                answer="Walk-ins may be accepted for basic services, but appointments are recommended for makeup, hair color, and bridal services.",
+                tags=["booking", "policy"],
+            ),
+        ],
+        service_details={
+            "facials": ServiceDetail(
+                description="Facials are available for skincare maintenance, glow treatments, and event preparation.",
+                price_note="Facial pricing depends on the selected treatment type.",
+            ),
+            "haircut and styling": ServiceDetail(
+                description="Haircut and styling services are available for everyday, event, and premium looks.",
+                price_note="Pricing depends on hair length, styling needs, and service complexity.",
+            ),
+            "bridal makeup": ServiceDetail(
+                description="Bridal makeup is available as part of premium bridal packages.",
+                price_note="Bridal pricing requires consultation and may require an advance deposit.",
+            ),
+        },
+        tone="premium",
+        preferred_language="English",
+        theme_preset="salon",
+        call_to_action=CallToAction(
+            label="Reserve Slot",
+            type="booking",
+            value="WhatsApp +92-322-2222222",
+        ),
+    ),
+    BusinessProfile(
+        business_id="fitcore_gym",
+        business_name="FitCore Gym",
+        business_type="Fitness Gym",
+        short_description="A results-focused gym with strength training, cardio, personal coaching, and group classes.",
+        services=[
+            "Monthly gym membership",
+            "Personal training",
+            "Strength training area",
+            "Cardio zone",
+            "Group fitness classes",
+            "Body composition assessment",
+            "Trial visit",
+        ],
+        opening_hours="Monday to Saturday, 6:00 AM to 11:00 PM. Sunday, 8:00 AM to 4:00 PM.",
+        location="Johar Town, Lahore",
+        contact=ContactInfo(
+            phone="+92-333-3333333",
+            whatsapp="+92-333-3333333",
+            email="team@fitcore.example.com",
+            website="https://fitcore.example.com",
+        ),
+        pricing_notes="Monthly memberships start from PKR 7,500. Personal training packages and class bundles are quoted separately.",
+        booking_policy="Trial visits are available by appointment. Personal training slots depend on trainer availability.",
+        booking_process=[
+            "Call +92-333-3333333.",
+            "Share whether you want a membership, trial visit, or personal training.",
+            "Choose a preferred visit time.",
+            "Visit FitCore Gym during the confirmed slot.",
+        ],
+        business_notes=None,
+        policies=[
+            "Trial visits are available by appointment.",
+            "Members must bring a towel and clean training shoes.",
+            "Personal training slots depend on trainer availability.",
+        ],
+        faqs=[
+            FAQItem(
+                question="Do you offer a trial visit?",
+                answer="Yes, FitCore Gym offers trial visits by appointment so new members can see the facility first.",
+                tags=["booking", "trial"],
+            ),
+            FAQItem(
+                question="Do you have personal trainers?",
+                answer="Yes, FitCore Gym offers personal training. Slots depend on trainer availability.",
+                tags=["services", "pricing"],
+            ),
+        ],
+        service_details={
+            "monthly gym membership": ServiceDetail(
+                description="Monthly gym membership includes access to the gym training areas during member hours.",
+                price_note="Monthly memberships start from PKR 7,500.",
+            ),
+            "personal training": ServiceDetail(
+                description="Personal training is available for members who want guided workouts and accountability.",
+                price_note="Personal training packages are quoted separately.",
+            ),
+            "group fitness classes": ServiceDetail(
+                description="Group fitness classes are available for members who prefer coached sessions.",
+                price_note="Class bundle pricing depends on the selected plan.",
+            ),
+        },
+        tone="energetic",
+        preferred_language="English",
+        theme_preset="gym",
+        call_to_action=CallToAction(
+            label="Start Free Trial",
+            type="consultation",
+            value="Call +92-333-3333333",
+        ),
+    ),
+    BusinessProfile(
+        business_id="smartfix_electronics",
+        business_name="SmartFix Electronics Store",
+        business_type="Electronics Store",
+        short_description="A local electronics store for phones, accessories, repairs, diagnostics, and gadget support.",
+        services=[
+            "Phone accessories",
+            "Laptop accessories",
+            "Laptop repair",
+            "Mobile repair",
+            "Screen replacement",
+            "Battery replacement",
+            "Device diagnostics",
+            "Repair quote",
+        ],
+        opening_hours="Monday to Saturday, 10:00 AM to 9:00 PM. Sunday, 1:00 PM to 7:00 PM.",
+        location="Hall Road, Lahore",
+        contact=ContactInfo(
+            phone="+92-344-4444444",
+            whatsapp="+92-344-4444444",
+            email="support@smartfix.example.com",
+            website="https://smartfix.example.com",
+        ),
+        pricing_notes="Diagnostics start from PKR 1,000. Repair cost depends on device model, part quality, and parts availability.",
+        booking_policy="Customers can walk in for diagnostics or send the device model by WhatsApp for an initial repair quote.",
+        booking_process=[
+            "WhatsApp +92-344-4444444 with your device model.",
+            "Describe the issue or repair you need.",
+            "Confirm parts availability and estimated cost.",
+            "Visit the store or proceed with the confirmed repair.",
+        ],
+        business_notes=None,
+        policies=[
+            "Repair timelines depend on parts availability.",
+            "Warranty applies only to selected parts and services.",
+            "Customers should back up data before repair work begins.",
+        ],
+        faqs=[
+            FAQItem(
+                question="Do you replace phone screens?",
+                answer="Yes, SmartFix Electronics Store offers phone screen replacement when compatible parts are available.",
+                tags=["services", "repair"],
+            ),
+            FAQItem(
+                question="Can I get a repair quote?",
+                answer="Yes, send your device model and issue on WhatsApp for an initial repair quote.",
+                tags=["pricing", "booking"],
+            ),
+        ],
+        service_details={
+            "screen replacement": ServiceDetail(
+                description="Screen replacement is available for supported phone models when parts are in stock.",
+                price_note="Screen replacement cost depends on model and part quality.",
+            ),
+            "battery replacement": ServiceDetail(
+                description="Battery replacement is available after device diagnostics.",
+                price_note="Battery pricing depends on device model and battery availability.",
+            ),
+            "laptop repair": ServiceDetail(
+                description="Laptop repair support is available for diagnostics, accessories, and selected repair cases.",
+                price_note="Laptop repair cost depends on diagnosis and parts availability.",
+            ),
+        },
+        tone="professional",
+        preferred_language="English",
+        theme_preset="store",
+        call_to_action=CallToAction(
+            label="Get Repair Quote",
+            type="consultation",
+            value="WhatsApp +92-344-4444444",
+        ),
+    ),
+]
